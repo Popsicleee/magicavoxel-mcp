@@ -1,0 +1,32 @@
+[project]
+name = "magicavoxel-mcp"
+version = "0.1.0"
+description = "A local MCP server for editing and previewing MagicaVoxel scenes"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["mcp", "magicavoxel", "voxel", "vox"]
+dependencies = [
+    "mcp>=1.28,<2",
+    "numpy>=1.26.4,<3",
+    "pillow>=11",
+    "pydantic>=2.10,<3",
+]
+
+[project.scripts]
+magicavoxel-mcp = "magicavoxel_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+source-include = ["examples/**", "tests/**", "uv.lock"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
